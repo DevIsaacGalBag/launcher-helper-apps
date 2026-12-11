@@ -46,7 +46,10 @@ DESKTOP_APP_DIRS = [
 ]
 
 EXEC_PLACEHOLDER_RE = re.compile(r"%[fFuUdDnNickvm]")
-SPOTIFY_TRACK_RE = re.compile(r"(?:open\.spotify\.com/(?:intl-\w+/)?track/|spotify:track:)([A-Za-z0-9]+)")
+SPOTIFY_TRACK_RE = re.compile(
+    r"(?:https://open\.spotify\.com/(?:intl-[a-zA-Z-]+/)?track/|spotify:track:)"
+    r"[A-Za-z0-9]+(?:\?[^\s]*)?/?"
+)
 
 
 def _truncate(text, max_chars=64):
@@ -302,6 +305,7 @@ class RagnarSukConfigApp(tk.Tk):
         "Español (España) - Álvaro, hombre": "es-ES-AlvaroNeural",
         "Español (Argentina) - Elena, mujer": "es-AR-ElenaNeural",
         "Español (Argentina) - Tomás, hombre": "es-AR-TomasNeural",
+        "Inglés (Reino Unido) - Ryan, hombre (estilo asistente)": "en-GB-RyanNeural",
     }
 
     TREATMENTS = {
@@ -458,9 +462,9 @@ class RagnarSukConfigApp(tk.Tk):
 
         tk.Label(
             general,
-            text="Tip: pegá el link tal cual lo copiás de Spotify (click derecho en la canción \u2192 "
-                 "Compartir \u2192 Copiar link de la canción). No hace falta limpiarlo: funciona "
-                 "aunque traiga cosas como \u201csi=...\u201d al final.",
+            text="Spotify: en la canción, elegí Compartir \u2192 Copiar enlace de la canción y pegalo "
+                 "acá. Podés dejar el \u201csi=...\u201d del final. La voz Ryan tiene acento inglés "
+                 "al leer el saludo en español.",
             bg=CARD_BG, fg=MUTED_DIM, font=self.f_hint, wraplength=440, justify="left",
         ).pack(anchor="w", padx=18, pady=(0, 14))
 
@@ -642,7 +646,7 @@ class RagnarSukConfigApp(tk.Tk):
         if not url:
             self.spotify_status_var.set("")
             return
-        if SPOTIFY_TRACK_RE.search(url):
+        if SPOTIFY_TRACK_RE.fullmatch(url):
             self.spotify_status_var.set("✓ Canción detectada, no hace falta tocar nada más")
             self.spotify_status_label.config(fg=SUCCESS)
         else:
