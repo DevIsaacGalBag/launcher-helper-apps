@@ -2,7 +2,7 @@
 RAGNARSUK - Script de arranque
 ----------------------------
 Este script se ejecuta automáticamente al prender la computadora
-(una vez configurado el autostart con setup_linux.sh o setup_windows.ps1).
+(una vez configurado el autostart con setup.linux.sh o setup.windows.ps1).
 
 Hace lo siguiente:
 1. Saluda por voz (usando Edge TTS, voz natural online).
@@ -17,6 +17,7 @@ import datetime
 import json
 import os
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -212,12 +213,15 @@ def speak(text, voice):
 
 
 def spotify_uri_from_url(url):
-    # https://open.spotify.com/track/XXXXXXXX?si=... -> spotify:track:XXXXXXXX
-    try:
-        track_id = url.split("track/")[1].split("?")[0]
-        return f"spotify:track:{track_id}"
-    except (IndexError, AttributeError):
+    # Acepta el enlace web, enlaces /intl-.../ y el URI copiado desde Spotify.
+    if not isinstance(url, str):
         return None
+    match = re.fullmatch(
+        r"(?:https://open\.spotify\.com/(?:intl-[a-zA-Z-]+/)?track/|spotify:track:)"
+        r"([A-Za-z0-9]+)(?:\?[^\s]*)?/?",
+        url.strip(),
+    )
+    return f"spotify:track:{match.group(1)}" if match else None
 
 
 def open_spotify(track_url):

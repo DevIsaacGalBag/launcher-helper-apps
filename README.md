@@ -46,16 +46,15 @@ python config_gui.py
 
 Ahí vas a poder:
 - Poner tu nombre (para el saludo)
-- Elegir la voz (varias voces en español)
-- Pegar el link de la canción de Spotify (click derecho en la canción > Compartir > Copiar link de la canción)
+- Elegir la voz (varias voces en español y Ryan, una voz masculina británica de estilo asistente; no es la voz original de JARVIS)
+- Pegar el enlace de una canción de Spotify: en Spotify, abrí el menú de la canción > Compartir > Copiar enlace de la canción. Pegalo completo, incluso si termina en `?si=...`.
 - Agregar apps con el switch de encendido/apagado (ej: Discord, tu navegador, VSCode, etc.)
 
 Al presionar **"Guardar cambios"** se genera el archivo `config.json` que usa el script principal.
 
-> Nota sobre Spotify: como no tenés cuenta Premium, el sistema abre el link de la canción
-> (que dispara la app de Spotify si la tenés instalada, o el navegador si no). No es posible
-> forzar el "play" automático sin Premium/API — pero al abrir el link, Spotify normalmente
-> empieza a reproducir solo.
+> Nota sobre Spotify: RagnarSuk abre la canción en la app de Spotify cuando está disponible.
+> Si no encuentra la app, intenta abrir el enlace en el navegador. Esto no garantiza que
+> empiece a reproducirse automáticamente; puede hacer falta pulsar «Reproducir».
 
 ## 4. Probarlo manualmente (sin esperar a reiniciar)
 
@@ -69,14 +68,14 @@ Si todo suena y abre bien, pasá al siguiente paso.
 
 La forma más simple: abrí `config_gui.py`, activá el switch **"Iniciar con la compu"** y
 tocá "Guardar cambios" — funciona igual en Linux y Windows y es lo que usa el ejecutable
-empaquetado. Las opciones de abajo (`setup_linux.sh` / `setup_windows.ps1`) hacen lo mismo
+empaquetado. Las opciones de abajo (`setup.linux.sh` / `setup.windows.ps1`) hacen lo mismo
 a mano y además agregan un acceso directo al panel de configuración en el menú de apps.
 
 ### En Linux
 
 ```bash
-chmod +x setup_linux.sh
-./setup_linux.sh
+chmod +x setup.linux.sh
+./setup.linux.sh
 ```
 
 Esto crea un archivo en `~/.config/autostart/jarvis.desktop`. Se activa la próxima vez que
@@ -87,7 +86,7 @@ inicies sesión en tu escritorio (funciona en GNOME, KDE, XFCE, etc.).
 Abrí PowerShell **dentro de la carpeta del proyecto** y corré:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File setup_windows.ps1
+powershell -ExecutionPolicy Bypass -File setup.windows.ps1
 ```
 
 Esto crea un acceso directo en tu carpeta de Inicio de Windows
@@ -120,8 +119,8 @@ ragnarsuk/
 ├── config_gui.py               <- panel de configuración (interfaz gráfica)
 ├── jarvis_start.py             <- lógica que corre al prender la pc
 ├── requirements.txt
-├── setup_linux.sh              <- registra el autostart en Linux (uso desde fuente)
-├── setup_windows.ps1           <- registra el autostart en Windows (uso desde fuente)
+├── setup.linux.sh              <- registra el autostart en Linux (uso desde fuente)
+├── setup.windows.ps1           <- registra el autostart en Windows (uso desde fuente)
 └── README.md
 ```
 
@@ -131,6 +130,9 @@ ragnarsuk/
   GitHub Actions cada vez que se publica un tag `vX.Y.Z`, y quedan disponibles en
   [Releases](https://github.com/DevIsaacGalBag/launcher-helper-apps/releases).
 - La landing page vive en `docs/index.html` y se publica con GitHub Pages.
+- Los videos de instalación se guardan en `docs/videos/` y usan rutas relativas, así que
+  funcionan tanto en GitHub Pages como en la vista local. Para probar la landing:
+  `python -m http.server 8000 --directory docs` y abrir `http://localhost:8000/`.
 - Si te sirvió el proyecto, podés invitar un café en
   [Ko-fi](https://ko-fi.com/isaacdev).
 

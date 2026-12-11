@@ -426,6 +426,32 @@
   }
   .note strong { color: var(--text); }
 
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .video-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .video-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #17171b;
+    object-fit: contain;
+  }
+  .video-card-body { padding: 20px; }
+  .video-card h3 { margin: 0 0 8px; font-size: 18px; }
+  .video-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .video-card a { color: var(--accent-hover); }
+  @media (max-width: 760px) {
+    .video-grid { grid-template-columns: 1fr; }
+  }
+
   code {
     background: var(--bg-alt);
     border: 1px solid var(--border);
@@ -462,6 +488,7 @@
         <li><a href="#funciones">Funciones</a></li>
         <li><a href="#como-funciona">Cómo funciona</a></li>
         <li><a href="#configuracion">Configuración</a></li>
+        <li><a href="#instalacion">Instalación</a></li>
         <li><a href="#requisitos">Requisitos</a></li>
       </ul>
       <a class="nav-cta" href="https://github.com/DevIsaacGalBag/launcher-helper-apps" target="_blank" rel="noopener">
@@ -477,7 +504,7 @@
         <h1>Se despierta con tu compu, antes que vos.</h1>
         <p class="lead">
           RagnarSuk prende junto con tu sistema: te saluda por voz, te cuenta el clima y el día,
-          pone la canción que elegiste en Spotify, y abre las apps que vos decidas — todo
+          abre la canción que elegiste en Spotify, y abre las apps que vos decidas — todo
           configurado desde un panel con switches, sin tocar una línea de código.
         </p>
         <div class="cta-row">
@@ -499,7 +526,7 @@
           <div class="mock-playing">
             <div class="bars"><i></i><i></i><i></i></div>
             <div class="t">
-              <strong>Reproduciendo en Spotify</strong>
+              <strong>Abriendo Spotify</strong>
               <span>Tu canción configurada</span>
             </div>
           </div>
@@ -577,7 +604,7 @@
       </div>
       <ul class="features">
         <li><span class="num">✓</span>Tu nombre, para que el saludo sea personal</li>
-        <li><span class="num">✓</span>Elegís la voz entre varios acentos en español</li>
+        <li><span class="num">✓</span>Elegís la voz entre varios acentos en español o una voz masculina británica</li>
         <li><span class="num">✓</span>Pegás el link de tu canción tal cual lo copiás de Spotify</li>
         <li><span class="num">✓</span>Buscás entre tus apps instaladas, como en el menú de aplicaciones</li>
       </ul>
@@ -626,6 +653,38 @@
           <strong>Linux:</strong> si hace falta, dale permiso de ejecución antes de abrirlo:
           <code>chmod +x RagnarSuk-Linux</code>.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalacion">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Instalación en video</div>
+        <h2>Mirá cómo empezar</h2>
+        <p>Descargá el archivo para tu sistema, abrilo, configurá el panel y guardá los cambios.</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card">
+          <video controls preload="none" playsinline poster="videos/ragnarsuk-windows.jpg" aria-label="Video de descarga para Windows">
+            <source src="videos/ragnarsuk-windows.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+          </video>
+          <div class="video-card-body">
+            <h3>Windows · descarga</h3>
+            <p>El video muestra dónde descargar el .exe desde esta página. Después abrilo, completá el panel y tocá «Guardar cambios». <a href="videos/ragnarsuk-windows.mp4">Abrir video</a>.</p>
+          </div>
+        </article>
+        <article class="video-card">
+          <video controls preload="none" playsinline poster="videos/ragnarsuk-linux.jpg" aria-label="Video de configuración para Linux">
+            <source src="videos/ragnarsuk-linux.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+          </video>
+          <div class="video-card-body">
+            <h3>Linux · configuración</h3>
+            <p>El video muestra cómo abrir el binario, elegir tus opciones y guardar. Si no abre, ejecutá <code>chmod +x RagnarSuk-Linux</code> en la carpeta donde lo descargaste. <a href="videos/ragnarsuk-linux.mp4">Abrir video</a>.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
